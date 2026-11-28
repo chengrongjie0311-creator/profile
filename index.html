@@ -275,14 +275,18 @@
   #s3 .card,#s4 .pj,#s5 .item,#s55 .hb,#s6 .cc{background:transparent;backdrop-filter:none}
 
   /* ===== 浅色主题 ===== */
-  #themeBtn{position:fixed;top:18px;right:18px;z-index:60;width:38px;height:38px;border-radius:50%;
+  #themeBtn{position:fixed;top:16px;right:16px;z-index:60;width:46px;height:46px;border-radius:50%;
     border:1px solid rgba(255,255,255,.22);background:rgba(8,14,24,.55);color:#dbe8f5;
-    font-size:15px;cursor:pointer;backdrop-filter:blur(8px);transition:.25s;display:grid;place-items:center}
+    font-size:17px;cursor:pointer;backdrop-filter:blur(8px);transition:.25s;display:grid;place-items:center}
   #themeBtn:hover{transform:rotate(18deg);border-color:var(--c)}
-  #langBtn{position:fixed;top:18px;right:64px;z-index:60;width:38px;height:38px;border-radius:50%;
+  #langBtn{position:fixed;top:16px;right:72px;z-index:60;width:46px;height:46px;border-radius:50%;
+    border:1px solid rgba(255,255,255,.22);background:rgba(8,14,24,.55);color:#dbe8f5;
+    font-size:13px;font-weight:700;cursor:pointer;backdrop-filter:blur(8px);transition:.25s;display:grid;place-items:center}
+  #langBtn:hover{transform:rotate(18deg);border-color:var(--c)}
+  #pdfBtn{position:fixed;top:16px;right:128px;z-index:60;width:46px;height:46px;border-radius:50%;
     border:1px solid rgba(255,255,255,.22);background:rgba(8,14,24,.55);color:#dbe8f5;
     font-size:11px;font-weight:700;cursor:pointer;backdrop-filter:blur(8px);transition:.25s;display:grid;place-items:center}
-  #langBtn:hover{transform:rotate(18deg);border-color:var(--c)}
+  #pdfBtn:hover{transform:rotate(18deg);border-color:var(--c)}
   html[data-theme="light"]{--txt:#12202e;--dim:#5d7080;--bg:#f7f9fc}
   html[data-theme="light"] body{background:var(--bg);color:var(--txt)}
   html[data-theme="light"] #bg{opacity:1}
@@ -315,6 +319,7 @@
   html[data-theme="light"] .meta{color:#63768a}
   html[data-theme="light"] #themeBtn{background:#fff;border-color:rgba(18,32,46,.15);color:#12202e}
   html[data-theme="light"] #langBtn{background:#fff;border-color:rgba(18,32,46,.15);color:#12202e}
+  html[data-theme="light"] #pdfBtn{background:#fff;border-color:rgba(18,32,46,.15);color:#12202e}
   html[data-theme="light"] .foot,html[data-theme="light"] .hint{color:#8a9aab}
   html[data-theme="light"] #bar{background:rgba(18,32,46,.08)}
   html[data-theme="light"] .arch,html[data-theme="light"] .arch-body,html[data-theme="light"] .arch-body b,
@@ -334,6 +339,17 @@
   html[data-theme="light"] .kick{opacity:.95}
   html[data-theme="light"] .bar2{background:rgba(18,32,46,.08)}
   html[data-theme="light"] .foot{border-color:rgba(18,32,46,.1)}
+
+  /* ===== 打印 / 导出 PDF ===== */
+  @media print{
+    #bg,.vign,#bar,nav,#themeBtn,#langBtn,#pdfBtn,.hint,.av-btn,.av-dots,.lb{display:none!important}
+    .rv{opacity:1!important;transform:none!important}
+    html.js section.blk{animation:none!important;opacity:1!important;transform:none!important}
+    section{min-height:auto!important;padding:20px 0!important}
+    #s0,#s6{min-height:auto!important;padding:20px 0!important}
+    .wrap{max-width:100%}
+    body{background:#fff!important}
+  }
 
 
   /* ===== 页面切换过渡（CSS 滚动驱动，不支持则无动画直接显示） ===== */
@@ -362,6 +378,8 @@
   @media (max-width:760px){.lb-prev{left:10px}.lb-next{right:10px}.lb button{width:40px;height:40px}}
   @media (max-width:760px){
     nav{display:none}
+    #themeBtn,#langBtn,#pdfBtn{width:38px;height:38px;top:18px}
+    #langBtn{right:64px}#pdfBtn{right:110px}
     .grid2,.contact,.doing{grid-template-columns:1fr}
     .blk,#s0,#s6{padding-left:20px;padding-right:20px}
     .stats{gap:20px}
@@ -390,7 +408,7 @@
 </head>
 <script>document.documentElement.classList.add('js')</script>
 <body>
-<canvas id="bg"></canvas><div class="vign"></div><div id="bar"></div><button id="themeBtn" title="切换深浅色">☀</button><button id="langBtn" title="Switch language">EN</button><nav id="nav"></nav>
+<canvas id="bg"></canvas><div class="vign"></div><div id="bar"></div><button id="themeBtn" title="切换深浅色">☀</button><button id="langBtn" title="Switch language">EN</button><button id="pdfBtn" title="导出 PDF">PDF</button><nav id="nav"></nav>
 
 <!-- ===== 0 首屏 ===== -->
 <section id="s0" data-hue="196" data-mode="shell" data-label="首页">
@@ -889,6 +907,27 @@ document.getElementById('c-wx').onclick=e=>{e.preventDefault();
 </script>
 
 <script>
+/* ===== 导出 PDF（打印样式 + 自动切换浅色主题 + 展开项目档案） ===== */
+(function(){
+  var pdfBtn=document.getElementById('pdfBtn');
+  if(!pdfBtn) return;
+  pdfBtn.addEventListener('click',function(){ window.print(); });
+  addEventListener('beforeprint',function(){
+    document.documentElement.dataset.printTheme=document.documentElement.dataset.theme||'dark';
+    document.documentElement.dataset.theme='light';
+    document.querySelectorAll('details').forEach(function(d){d.dataset.wasOpen=d.open?'1':'';d.open=true;});
+  });
+  addEventListener('afterprint',function(){
+    var t=document.documentElement.dataset.printTheme;
+    if(t==='light'){document.documentElement.dataset.theme='light';}
+    else{delete document.documentElement.dataset.theme;}
+    delete document.documentElement.dataset.printTheme;
+    document.querySelectorAll('details').forEach(function(d){
+      d.open=(d.dataset.wasOpen==='1');delete d.dataset.wasOpen;
+    });
+  });
+})();
+
 /* ===== 中英文切换 ===== */
 (function(){
   var btn=document.getElementById('langBtn');
