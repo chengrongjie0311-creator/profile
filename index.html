@@ -355,10 +355,19 @@
   body.exporting #themeBtn,body.exporting #langBtn,body.exporting #pdfBtn,
   body.exporting .hint,body.exporting .lb,body.exporting .av-btn,body.exporting .av-dots{display:none!important}
   body.exporting section::before{display:none!important}
+  body.exporting{background:#fff!important}
+  body.exporting .rv{opacity:1!important;transform:none!important}
+  body.exporting section.blk{animation:none!important;opacity:1!important;transform:none!important}
+  body.exporting .card,body.exporting .pj,body.exporting .item,body.exporting .hb,body.exporting .cc{
+    background:#fff!important;border:1px solid #dbe4ee!important;box-shadow:none!important}
+  body.exporting .tl .when{background:#eef3f8!important}
   body.exporting .pj .bd,body.exporting .item .st,body.exporting .who,body.exporting .role,
   body.exporting .tags i,body.exporting .chips2 a{background:#eef3f8!important;border-color:#c9d9e8!important;color:#3d4f60!important}
+  body.exporting .lk::after,body.exporting .chips2 a::after{display:none!important}
   body.exporting .bar2 i{background:#5b8cff!important}
   body.exporting section,body.exporting #s0,body.exporting #s6{min-height:auto!important}
+  body.exporting .tl,body.exporting .cap,body.exporting .pj,body.exporting .hb,
+  body.exporting .item,body.exporting .cc,body.exporting .hero-head{page-break-inside:avoid}
 
 
   /* ===== 页面切换过渡（CSS 滚动驱动，不支持则无动画直接显示） ===== */
@@ -947,7 +956,7 @@ document.getElementById('c-wx').onclick=e=>{e.preventDefault();
       image:{type:'jpeg',quality:.95},
       html2canvas:{scale:2,useCORS:true,logging:false,scrollY:0},
       jsPDF:{unit:'mm',format:'a4',orientation:'portrait'},
-      pagebreak:{mode:['css','legacy'],avoid:['.pj','.hb','.item','.cap','.tl']}
+      pagebreak:{mode:['css'],avoid:['.pj','.hb','.item','.cap','.tl']}
     };
     html2pdf().set(opt).from(document.body).save().then(cleanup)['catch'](cleanup);
   });
